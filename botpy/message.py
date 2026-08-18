@@ -239,12 +239,18 @@ class GroupMessage(BaseMessage):
     __slots__ = (
         "author",
         "group_openid",
+        "message_type",
+        "message_scene",
+        "mentions",
     )
 
     def __init__(self, api: BotAPI, event_id, data: gateway.MessagePayload):
         super().__init__(api, event_id, data)
         self.author = self._User(data.get("author", {}))
         self.group_openid = data.get("group_openid", None)
+        self.message_type = data.get("message_type", 0)
+        self.message_scene = self._MessageScene(data.get("message_scene", {}))
+        self.mentions = [self._User(m) for m in data.get("mentions", [])]
 
     def __repr__(self):
         slots = self.__slots__ + super().__slots__
@@ -253,7 +259,28 @@ class GroupMessage(BaseMessage):
     class _User:
         def __init__(self, data):
             self.id = data.get("id", None)
+            self.username = data.get("username", None)
+            self.bot = data.get("bot", False)
             self.member_openid = data.get("member_openid", None)
+            self.member_role = data.get("member_role", None)  # owner/admin/member
+            self.union_openid = data.get("union_openid", None)
+
+        def __repr__(self):
+            return str(self.__dict__)
+
+    class _MessageScene:
+        """消息场景上下文，用于消息引用和来源追踪"""
+
+        def __init__(self, data):
+            self.source = data.get("source", "")
+            self.ext = {}
+            for item in data.get("ext", []):
+                if "=" in item:
+                    k, v = item.split("=", 1)
+                    self.ext[k] = v
+            # 便捷属性
+            self.msg_idx = self.ext.get("msg_idx", "")
+            self.auth_token = self.ext.get("auth_token", "")
 
         def __repr__(self):
             return str(self.__dict__)

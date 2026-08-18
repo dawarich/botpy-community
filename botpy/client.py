@@ -174,7 +174,6 @@ class Client:
             loop=self.loop,
             api=self.api,
         )
-
         self._connection.state.robot = Robot(user)
 
     async def _bot_init(self, token):
@@ -260,7 +259,6 @@ class Client:
             self._schedule_event(coro, method, *args, **kwargs)
         else:
             _log.debug("[botpy] 事件: %s 未注册", event)
-
 
     def _schedule_event(
         self,

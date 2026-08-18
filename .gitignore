@@ -148,3 +148,4 @@ temp/
 
 # vscode config
 .vscode
+/build.ps1

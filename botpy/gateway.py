@@ -95,6 +95,7 @@ class BotWebSocket:
                 func = self._parser[event]
             except KeyError:
                 _log.error("_parser unknown event %s.", event)
+                _log.debug("[DEBUG] 未知事件完整数据: %s", json.dumps(msg, ensure_ascii=False, indent=2))
             else:
                 func(msg)
 

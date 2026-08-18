@@ -1533,3 +1533,9 @@ class BotAPI:
         payload.pop("self", None)
         route = Route("POST", "/v2/users/{openid}/files", openid=openid)
         return await self._http.request(route, json=payload)
+
+    async def get_group_info(self, group_openid: str):
+        payload = locals()
+        payload.pop("self", None)
+        route = Route("GET", "/v2/groups/{group_openid}/info", group_openid=group_openid)
+        return await self._http.request(route, json=payload)
