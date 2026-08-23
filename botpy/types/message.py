@@ -63,7 +63,7 @@ class MarkdownPayload(TypedDict, total=False):
 
 class KeyboardPayload(TypedDict, total=False):
     id: str
-    content: Keyboard
+    content: Keyboard | dict
 
 
 class Media(TypedDict):

@@ -3,7 +3,7 @@
 # 异步api
 
 from io import BufferedReader
-from typing import Any, List, Union, BinaryIO, Dict
+from typing import Any, List, Union, BinaryIO, Dict, Optional
 
 from .flags import Permission
 from .http import BotHttp, Route
@@ -19,7 +19,7 @@ from .types import (
     emoji,
     pins_message,
     reaction,
-    forum,
+    forum, menu as menu_type, panel as panel_type,
 )
 
 
@@ -120,11 +120,11 @@ class BotAPI:
         return await self._http.request(route)
 
     async def create_guild_role_member(
-        self,
-        guild_id: str,
-        role_id: str,
-        user_id: str,
-        channel_id: str = None,
+            self,
+            guild_id: str,
+            role_id: str,
+            user_id: str,
+            channel_id: str = None,
     ) -> str:
         """
         增加频道身份组成员。
@@ -195,11 +195,11 @@ class BotAPI:
         return await self._http.request(route)
 
     async def get_delete_member(
-        self,
-        guild_id: str,
-        user_id: str,
-        add_blacklist: bool = False,
-        delete_history_msg_days: int = 0,
+            self,
+            guild_id: str,
+            user_id: str,
+            add_blacklist: bool = False,
+            delete_history_msg_days: int = 0,
     ) -> str:
         """
         删除频道成员
@@ -249,7 +249,7 @@ class BotAPI:
         return await self._http.request(route, params=params)
 
     async def get_guild_role_members(
-        self, guild_id: str, role_id: str, start_index: str = "0", limit: int = 1
+            self, guild_id: str, role_id: str, start_index: str = "0", limit: int = 1
     ) -> Dict[str, Union[List[user.Member], str]]:
         """
         获取频道身份组成员列表。
@@ -328,7 +328,7 @@ class BotAPI:
         return await self._http.request(route)
 
     async def create_channel(
-        self, guild_id: str, name: str, type: channel.ChannelType, sub_type: channel.ChannelSubType, **fields
+            self, guild_id: str, name: str, type: channel.ChannelType, sub_type: channel.ChannelSubType, **fields
     ) -> channel.ChannelPayload:
         """
         创建子频道
@@ -418,7 +418,7 @@ class BotAPI:
         return await self._http.request(route)
 
     async def update_channel_user_permissions(
-        self, channel_id: str, user_id: str, add: Permission = None, remove: Permission = None
+            self, channel_id: str, user_id: str, add: Permission = None, remove: Permission = None
     ) -> str:
         """
         修改指定子频道用户的权限。
@@ -456,7 +456,7 @@ class BotAPI:
         return await self._http.request(route)
 
     async def update_channel_role_permissions(
-        self, channel_id: str, role_id: str, add: Permission = None, remove: Permission = None
+            self, channel_id: str, role_id: str, add: Permission = None, remove: Permission = None
     ) -> str:
         """
         修改指定子频道身份组的权限
@@ -495,18 +495,18 @@ class BotAPI:
         return await self._http.request(route)
 
     async def post_message(
-        self,
-        channel_id: str,
-        content: str = None,
-        embed: message.Embed = None,
-        ark: message.Ark = None,
-        message_reference: message.Reference = None,
-        image: str = None,
-        file_image: Union[bytes, BinaryIO, str] = None,
-        msg_id: str = None,
-        event_id: str = None,
-        markdown: message.MarkdownPayload = None,
-        keyboard: message.Keyboard = None,
+            self,
+            channel_id: str,
+            content: str = None,
+            embed: message.Embed = None,
+            ark: message.Ark = None,
+            message_reference: message.Reference = None,
+            image: str = None,
+            file_image: Union[bytes, BinaryIO, str] = None,
+            msg_id: str = None,
+            event_id: str = None,
+            markdown: message.MarkdownPayload = None,
+            keyboard: message.Keyboard = None,
     ) -> message.Message:
         """
         发送消息。
@@ -593,10 +593,10 @@ class BotAPI:
         return await self._http.request(route)
 
     async def post_keyboard_message(
-        self,
-        channel_id: str,
-        keyboard: message.KeyboardPayload = None,
-        markdown: message.MarkdownPayload = None,
+            self,
+            channel_id: str,
+            keyboard: message.KeyboardPayload = None,
+            markdown: message.MarkdownPayload = None,
     ) -> message.Message:
         """
         `post_keyboard_message` 使用内联键盘发送消息
@@ -637,13 +637,13 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def patch_guild_message(
-        self,
-        channel_id: str,
-        patch_msg_id: str,
-        msg_id: str = None,
-        event_id: str = None,
-        markdown: message.MarkdownPayload = None,
-        keyboard: message.KeyboardPayload = message.KeyboardPayload(content={}),
+            self,
+            channel_id: str,
+            patch_msg_id: str,
+            msg_id: str = None,
+            event_id: str = None,
+            markdown: message.MarkdownPayload = None,
+            keyboard: message.KeyboardPayload = message.KeyboardPayload(content={}),
     ) -> message.Message:
         """
         修改频道markdown消息，需要先申请权限。
@@ -688,18 +688,18 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def post_dms(
-        self,
-        guild_id: str,
-        content: str = None,
-        embed: message.Embed = None,
-        ark: message.Ark = None,
-        message_reference: message.Reference = None,
-        image: str = None,
-        file_image: Union[bytes, BinaryIO, str] = None,
-        msg_id: str = None,
-        event_id: str = None,
-        markdown: message.MarkdownPayload = None,
-        keyboard: message.Keyboard = None,
+            self,
+            guild_id: str,
+            content: str = None,
+            embed: message.Embed = None,
+            ark: message.Ark = None,
+            message_reference: message.Reference = None,
+            image: str = None,
+            file_image: Union[bytes, BinaryIO, str] = None,
+            msg_id: str = None,
+            event_id: str = None,
+            markdown: message.MarkdownPayload = None,
+            keyboard: message.Keyboard = None,
     ) -> message.Message:
         """
         发送私信。
@@ -874,7 +874,7 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def mute_member(
-        self, guild_id: str, user_id: str, mute_end_timestamp: str = None, mute_seconds: str = None
+            self, guild_id: str, user_id: str, mute_end_timestamp: str = None, mute_seconds: str = None
     ) -> str:
         """
         使频道中的指定成员禁言。
@@ -899,7 +899,7 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def mute_multi_member(
-        self, guild_id: str, user_ids: List[str], mute_end_timestamp: str = None, mute_seconds: str = None
+            self, guild_id: str, user_ids: List[str], mute_end_timestamp: str = None, mute_seconds: str = None
     ) -> str:
         """
         使频道中的多个成员禁言
@@ -959,7 +959,8 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def create_recommend_announce(
-        self, guild_id: str, announces_type: announce.AnnouncesType, recommend_channels: List[announce.RecommendChannel]
+            self, guild_id: str, announces_type: announce.AnnouncesType,
+            recommend_channels: List[announce.RecommendChannel]
     ) -> announce.Announce:
         """
         创建推荐子频道类型的频道公告
@@ -1015,7 +1016,7 @@ class BotAPI:
         return data["apis"]
 
     async def post_permission_demand(
-        self, guild_id: str, channel_id: str, api_identify: permission.APIPermissionDemandIdentify, desc: str
+            self, guild_id: str, channel_id: str, api_identify: permission.APIPermissionDemandIdentify, desc: str
     ) -> permission.APIPermissionDemand:
         """
         用于创建 API 接口权限授权链接，该链接指向guild_id对应的频道
@@ -1068,13 +1069,13 @@ class BotAPI:
         return await self._http.request(route)
 
     async def create_schedule(
-        self,
-        channel_id: str,
-        name: str,
-        start_timestamp: str,
-        end_timestamp: str,
-        jump_channel_id: str,
-        remind_type: schedule.RemindType,
+            self,
+            channel_id: str,
+            name: str,
+            start_timestamp: str,
+            end_timestamp: str,
+            jump_channel_id: str,
+            remind_type: schedule.RemindType,
     ) -> schedule.Schedule:
         """
         用于在日程子频道创建一个日程。
@@ -1113,14 +1114,14 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def update_schedule(
-        self,
-        channel_id: str,
-        schedule_id: str,
-        name: str,
-        start_timestamp: str,
-        end_timestamp: str,
-        jump_channel_id: str,
-        remind_type: schedule.RemindType,
+            self,
+            channel_id: str,
+            schedule_id: str,
+            name: str,
+            start_timestamp: str,
+            end_timestamp: str,
+            jump_channel_id: str,
+            remind_type: schedule.RemindType,
     ) -> schedule.Schedule:
         """
         修改日程。
@@ -1225,13 +1226,13 @@ class BotAPI:
         return await self._http.request(route)
 
     async def get_reaction_users(
-        self,
-        channel_id: str,
-        message_id: str,
-        emoji_type: emoji.EmojiType,
-        emoji_id: str,
-        cookie: str = None,
-        limit: int = 20,
+            self,
+            channel_id: str,
+            message_id: str,
+            emoji_type: emoji.EmojiType,
+            emoji_id: str,
+            cookie: str = None,
+            limit: int = 20,
     ) -> reaction.ReactionUsers:
         """
         获取表情表态用户列表
@@ -1399,19 +1400,19 @@ class BotAPI:
         return await self._http.request(route)
 
     async def post_group_message(
-        self,
-        group_openid: str,
-        msg_type: int = 0,
-        content: str = None,
-        embed: message.Embed = None,
-        ark: message.Ark = None,
-        message_reference: message.Reference = None,
-        media: message.Media = None,
-        msg_id: str = None,
-        msg_seq: int = 1,
-        event_id: str = None,
-        markdown: message.MarkdownPayload = None,
-        keyboard: message.KeyboardPayload = None,
+            self,
+            group_openid: str,
+            msg_type: int = 0,
+            content: str = None,
+            embed: message.Embed = None,
+            ark: message.Ark = None,
+            message_reference: message.Reference = None,
+            media: message.Media = None,
+            msg_id: str = None,
+            msg_seq: int = 1,
+            event_id: str = None,
+            markdown: message.MarkdownPayload = None,
+            keyboard: message.KeyboardPayload = None,
     ) -> message.Message:
         """
         发送消息。
@@ -1445,19 +1446,19 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def post_c2c_message(
-        self,
-        openid: str,
-        msg_type: int = 0,
-        content: str = None,
-        embed: message.Embed = None,
-        ark: message.Ark = None,
-        message_reference: message.Reference = None,
-        media: message.Media = None,
-        msg_id: str = None,
-        msg_seq: int = 1,
-        event_id: str = None,
-        markdown: message.MarkdownPayload = None,
-        keyboard: message.KeyboardPayload = None,
+            self,
+            openid: str,
+            msg_type: int = 0,
+            content: str = None,
+            embed: message.Embed = None,
+            ark: message.Ark = None,
+            message_reference: message.Reference = None,
+            media: message.Media = None,
+            msg_id: str = None,
+            msg_seq: int = 1,
+            event_id: str = None,
+            markdown: message.MarkdownPayload = None,
+            keyboard: message.KeyboardPayload = None,
     ) -> message.Message:
         """
         发送消息。
@@ -1491,12 +1492,12 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def post_group_file(
-        self,
-        group_openid: str,
-        file_type: int,
-        url: str = None,
-        srv_send_msg: bool = False,
-        file_data: str = None,
+            self,
+            group_openid: str,
+            file_type: int,
+            url: str = None,
+            srv_send_msg: bool = False,
+            file_data: str = None,
     ) -> message.Media:
         """
         上传/发送群聊图片
@@ -1514,11 +1515,11 @@ class BotAPI:
         return await self._http.request(route, json=payload)
 
     async def post_c2c_file(
-        self,
-        openid: str,
-        file_type: int,
-        url: str,
-        srv_send_msg: bool = False,
+            self,
+            openid: str,
+            file_type: int,
+            url: str,
+            srv_send_msg: bool = False,
     ) -> message.Media:
         """
         上传/发送c2c图片
@@ -1534,8 +1535,263 @@ class BotAPI:
         route = Route("POST", "/v2/users/{openid}/files", openid=openid)
         return await self._http.request(route, json=payload)
 
-    async def get_group_info(self, group_openid: str):
-        payload = locals()
-        payload.pop("self", None)
+    async def get_group_info(self, group_openid: str) -> dict:
+        """
+        获取群聊信息。
+
+        注意:
+          - 该接口用于获取指定群聊的基本信息。
+
+        Returns:
+          一个包含群聊信息的字典数据。
+        """
         route = Route("GET", "/v2/groups/{group_openid}/info", group_openid=group_openid)
+        return await self._http.request(route)
+
+    async def get_menu(self) -> menu_type.MenuPayload:
+        """
+        获取全局自定义菜单配置。
+
+        注意:
+          - 该接口用于获取机器人当前已配置的全局自定义菜单。
+          - 返回的菜单结构包含一级菜单项（MenuItem）和二级子菜单项（SubMenuItem）。
+          - 子菜单项可以是普通跳转/回调动作，也可以是开关类型（Switch）。
+
+        Returns:
+          menu_type.MenuPayload: 一个包含菜单配置的字典数据。
+        """
+        route = Route("GET", "/v2/menu")
+        return await self._http.request(route)
+
+        # 菜单接口
+
+    async def put_menu(self, menu: menu_type.MenuPayload) -> dict:
+        """
+        修改全局自定义菜单。
+
+        注意:
+          - 自定义菜单仅支持 C2C（单聊）场景，设置后对所有用户生效，不支持按用户维度区分。
+          - 传入的 menu 会覆盖原有的完整菜单配置（全量替换，非增量）。
+          - 接口频率限制: 5 QPM。
+          - items 最多 10 个；type=menu 的子菜单 sub_menu_items 最多 5 个，且不支持再嵌套。
+
+        Args:
+          menu (menu.MenuPayload): 完整的菜单配置。结构示例：
+            {
+              "items": [
+                {
+                  "name": "菜单A",
+                  "type": "menu",
+                  "sub_menu_items": [
+                    {"name": "子项1", "type": "send_message", "send_message": "你好"},
+                    {"name": "子项2", "type": "link", "link": "https://qq.com"}
+                  ]
+                },
+                {
+                  "name": "开关B",
+                  "type": "switch",
+                  "switch": {"switch_id": "switch_1"}
+                }
+              ]
+            }
+
+        Returns:
+          成功执行返回空字典 {}。
+        """
+        route = Route("PUT", "/v2/menu")
+        return await self._http.request(route, json={"menu": menu})
+
+    async def get_panels(
+            self,
+            scope: str,
+            cursor: str = "",
+            limit: int = 20,
+    ) -> panel_type.PanelListPayload:  # ← 单数 panel + PanelListPayload
+        """
+        查询指令面板列表（分页）。
+
+        注意:
+          - 必须传入 scope 参数进行场景筛选。
+          - scope 可选值: c2c / group / channel / dm。
+          - 接口频率限制: 30 QPM。
+          - 按设置时间倒序排列。
+
+        Args:
+          scope (str): 生效场景。
+          cursor (str): 分页游标，首次传空串。. Defaults to ""
+          limit (int): 每页条数，最大 50。. Defaults to 20
+
+        Returns:
+          panel.PanelListPayload: 分页结果。
+        """
+        params = {"scope": scope, "cursor": cursor, "limit": limit}
+        route = Route("GET", "/v2/panels")
+        return await self._http.request(route, params=params)
+
+    async def post_panel(
+            self,
+            scope: str,
+            panel: panel_type.PanelPayload,
+            target_type: str = "all",
+            user_openids: List[str] = None,
+            group_openids: List[str] = None,
+    ) -> panel_type.PanelCreateResponsePayload:
+        """
+        创建指令面板。
+
+        注意:
+          - 支持 c2c（单聊）、group（群聊）、channel（文字子频道）、dm（频道私信）四种场景。
+          - channel 和 dm 场景仅支持全局配置（target_type 只能为 all）。
+          - 一个机器人最多创建 20 个指令面板。
+          - 接口频率限制: 10 QPM。
+
+        Args:
+          scope (str): 生效场景，可选值: c2c / group / channel / dm。
+          panel (panel.PanelPayload): 面板配置内容。items 最多 20 个，每个 item 的 name 最多 14 字符、desc 最多 30 字符。
+          target_type (str): 作用范围，可选值: all / specific。仅 c2c 和 group 支持 specific。. Defaults to "all"
+          user_openids (List[str]): 用户 openid 列表，仅 c2c + target_type=specific 时有效，最多 20 个。. Defaults to None
+          group_openids (List[str]): 群 openid 列表，仅 group + target_type=specific 时有效，最多 20 个。. Defaults to None
+
+        Returns:
+          panel.PanelCreateResponsePayload: 包含新创建的 panel_id。
+
+        Raises:
+          40030008: URL 格式错误（link 必须以 https:// 开头）
+          40030009: 指令面板操作进行中，请稍后重试（并发冲突）
+          40030011: 生效场景不合法（scope 仅支持 c2c/group/channel/dm）
+          40030012: 生效范围不合法（channel/dm 仅支持 all）
+          40030013: 超出数量限制（最多 20 个面板）
+          40030015: 面板元素类型不合法（type 仅支持 command/link）
+          40030021: 全局面板不支持添加指定关联对象（target_type=all 不支持 specific 操作）
+        """
+        payload = {
+            "scope": scope,
+            "target_type": target_type,
+            "panel": panel,
+        }
+        if user_openids is not None:
+            payload["user_openids"] = user_openids
+        if group_openids is not None:
+            payload["group_openids"] = group_openids
+
+        route = Route("POST", "/v2/panels")
+        return await self._http.request(route, json=payload)
+
+    async def get_panel_detail(self, panel_id: str) -> panel_type.PanelDetailResponsePayload:
+        """
+        查询指定指令面板的完整配置详情。
+
+        注意:
+          - 返回面板内容、生效场景、生效范围，以及关联的用户或群 openid 列表。
+          - 接口频率限制: 30 QPM。
+
+        Args:
+          panel_id (str): 面板 ID。
+
+        Returns:
+          panel_type.PanelDetailResponsePayload: 面板详情。
+
+        Raises:
+          40030006: 指令面板不存在（确认 panel_id 是否正确）
+        """
+        route = Route("GET", "/v2/panels/{panel_id}", panel_id=panel_id)
+        return await self._http.request(route)
+
+    async def put_panel(
+            self,
+            panel_id: str,
+            panel_data: panel_type.PanelPayload,
+    ) -> panel_type.PanelUpdateResponsePayload:
+        """
+        修改指定指令面板的配置内容。
+
+        注意:
+          - 传入的 panel 会覆盖原有的面板元素列表和备注，不影响已关联的用户/群列表。
+          - 接口频率限制: 10 QPM。
+
+        Args:
+          panel_id (str): 面板 ID。
+          panel_data (panel_type.PanelPayload): 面板配置内容。items 最多 20 个；
+            PanelItem 字段:
+              name (str): 元素名称，最多 14 个字符，约 7 个中文汉字；
+              desc (str): 元素描述，最多 30 个字符，约 15 个中文汉字；
+              type (str): 元素类型，可选值: command（指令）| link（链接跳转）；
+              only_admin (bool): 是否仅管理员可操作；
+              link (str): 跳转链接 URL，仅 type=link 时有效，必须以 https:// 开头。
+            remark (str): 面板备注，最多 255 个字符，不对用户展示；
+            version (int): 当前版本号。
+
+        Returns:
+          panel_type.PanelUpdateResponsePayload: 包含本次修改后的面板版本号。
+
+        Raises:
+          40030006: 指令面板不存在（确认 panel_id 是否正确）
+          40030008: URL 格式错误（link 必须以 https:// 开头）
+          40030009: 指令面板操作进行中，请稍后重试（存在并发操作冲突）
+          40030013: 超出数量限制（请减少请求数量）
+          40030015: 面板元素类型不合法（type 仅支持 command/link）
+          40030016: 必填字段缺失
+          40030018: 当前场景不支持此操作
+          40030020: 内容存在安全风险，请修改后重试
+          40030021: 全局面板不支持添加指定关联对象
+        """
+        route = Route("PUT", "/v2/panels/{panel_id}", panel_id=panel_id)
+        return await self._http.request(route, json={"panel": panel_data})
+
+    async def delete_panel(self, panel_id: str) -> dict:
+        """
+        删除指定的指令面板。
+
+        注意:
+          - 删除后该面板不再对任何用户或群生效。
+          - 接口频率限制: 10 QPM。
+
+        Args:
+          panel_id (str): 面板 ID。
+
+        Returns:
+          dict: 成功执行返回空字典 {}。
+
+        Raises:
+          40030006: 指令面板不存在（确认 panel_id 是否正确）
+        """
+        route = Route("DELETE", "/v2/panels/{panel_id}", panel_id=panel_id)
+        return await self._http.request(route)
+
+    async def put_panel_target(
+            self,
+            panel_id: str,
+            op: str,
+            user_openids: Optional[List[str]] = None,
+            group_openids: Optional[List[str]] = None,
+    ) -> dict:
+        """
+        修改指定指令面板的关联对象（添加或删除关联的用户/群）。
+
+        注意:
+          - c2c 场景操作用户 openid，group 场景操作群 openid。
+          - channel 和 dm 场景为全局配置，不支持此操作。
+          - 接口频率限制: 10 QPM。
+
+        Args:
+          panel_id (str): 面板 ID。
+          op (str): 操作类型，"add" 为添加关联，"delete" 为删除关联。
+          user_openids (Optional[List[str]]): C2C 场景，要添加/删除的用户 openid 列表。
+          group_openids (Optional[List[str]]): 群场景，要添加/删除的群 openid 列表。
+
+        Returns:
+          dict: 成功执行返回空字典 {}。
+
+        Raises:
+          40030006: 指令面板不存在
+          40030009: 指令面板操作进行中，请稍后重试
+          40030012: 生效范围不合法
+          40030013: 超出数量限制（最多 1000 个）
+        """
+        payload = {"op": op}
+        if user_openids:
+            payload["user_openids"] = user_openids
+        if group_openids:
+            payload["group_openids"] = group_openids
+        route = Route("PUT", "/v2/panels/{panel_id}/target", panel_id=panel_id)
         return await self._http.request(route, json=payload)

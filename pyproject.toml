@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qq-botpy-community"
-version = "2.0.1"
+version = "2.0.3"
 authors = [{ name = "dawarich", email = "1479821683@qq.com" }]
 description = "Community-maintained QQ Bot SDK, successor to tencent-connect/botpy (upstream dead since 2024-03)"
 readme = "README.md"
