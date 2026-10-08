@@ -3,20 +3,24 @@
 ![botpy](https://socialify.git.ci/tencent-connect/botpy/image?description=1&font=Source%20Code%20Pro&forks=1&issues=1&language=1&logo=https%3A%2F%2Fgithub.com%2Ftencent-connect%2Fbot-docs%2Fblob%2Fmain%2Fdocs%2F.vuepress%2Fpublic%2Ffavicon-64px.png%3Fraw%3Dtrue&owner=1&pattern=Circuit%20Board&pulls=1&stargazers=1&theme=Light)
 
 [![Language](https://img.shields.io/badge/language-python-green.svg?style=plastic)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-MIT-orange.svg?style=plastic)](https://github.com/tencent-connect/botpy/blob/master/LICENSE)
-![Python](https://img.shields.io/badge/python-3.8+-blue)
-![PyPI](https://img.shields.io/pypi/v/qq-botpy)
-[![BK Pipelines Status](https://api.bkdevops.qq.com/process/api/external/pipelines/projects/qq-guild-open/p-713959939bdc4adca0eea2d4420eef4b/badge?X-DEVOPS-PROJECT-ID=qq-guild-open)](https://devops.woa.com/process/api-html/user/builds/projects/qq-guild-open/pipelines/p-713959939bdc4adca0eea2d4420eef4b/latestFinished?X-DEVOPS-PROJECT-ID=qq-guild-open)
+[![License](https://img.shields.io/badge/license-MIT-orange.svg?style=plastic)](https://github.com/dawarich/botpy-community/blob/main/LICENSE)
+![Python](https://img.shields.io/badge/python-3.10+-blue)
+![PyPI](https://img.shields.io/pypi/v/qq-botpy-community)
 
 _✨ 基于 [机器人开放平台API](https://bot.q.qq.com/wiki/develop/api/) 实现的机器人框架 ✨_
 
 _✨ 为开发者提供一个易使用、开发效率高的开发框架 ✨_
 
+> 本仓库是 `tencent-connect/botpy` 的**社区维护分支**（上游自 2024-03 起停止维护）。
+> PyPI 包名为 **`qq-botpy-community`**，请务必与已停维护的 `qq-botpy` 区分。
+
 [文档](https://bot.q.qq.com/wiki/develop/pythonsdk/)
 ·
-[下载](https://github.com/tencent-connect/botpy/tags)
+[下载](https://github.com/dawarich/botpy-community/tags)
 ·
-[安装](https://bot.q.qq.com/wiki/develop/pythonsdk/#sdk-安装)
+[安装](https://pypi.org/project/qq-botpy-community/)
+·
+[更新日志](./CHANGELOG.md)
 
 </div>
 
@@ -28,7 +32,13 @@ _✨ 为开发者提供一个易使用、开发效率高的开发框架 ✨_
 pip install qq-botpy-community
 ```
 
-更新包的话需要添加 `--upgrade` `兼容版本：python3.8+`
+更新包的话需要添加 `--upgrade` `兼容版本：python3.10+`
+
+如果需要使用 `botpy.ext.cog_apscheduler`（导入即启动调度器），需额外安装可选依赖：
+
+```bash
+pip install qq-botpy-community[apscheduler]
+```
 
 ### 使用
 
@@ -39,6 +49,17 @@ import botpy
 ```
 
 ## 版本更新说明
+
+完整记录见 [CHANGELOG.md](./CHANGELOG.md)。
+
+### v2.0.4
+1. 新增 `get_bot_state`：获取机器人在指定群内的状态
+2. `get_group_info` 返回类型收窄为 `GroupInfoPayload`，新增 `types/group.py`
+3. 修正 `put_panel_target` 文档：`op` 取值为 `add` / `del`（非 `delete`，否则平台返回 40030017）
+4. 打包改造：移除与 `pyproject.toml` 冲突的 `setup.py` / `README.rst` / `requirements.txt`，PEP 621 成为唯一权威源
+5. 明确 Python 版本底线为 **3.10+**（代码中已使用 PEP 604 语法）
+6. 清理失效配置：`.orange-ci.yml`、`.flake8`；修正 README 与 docs 中的过期内容
+
 ### v2.0.3
 1. 支持群全量信息
 2. 添加一些新的的字段，昵称，isbot，群角色，union_openid（不知道干嘛）等
@@ -119,6 +140,7 @@ class MyClient(botpy.Client):
     .
     ├── README.md
     ├── config.example.yaml          # 示例配置文件（需要修改为config.yaml）
+    ├── resource/                    # 示例用到的静态资源（如本地图片）
     ├── demo_announce.py             # 机器人公告API使用示例
     ├── demo_api_permission.py       # 机器人授权查询API使用示例
     ├── demo_at_reply.py             # 机器人at被动回复async示例
@@ -132,20 +154,34 @@ class MyClient(botpy.Client):
     ├── demo_dms_reply.py            # 机器人私信被动回复示例
     ├── demo_get_reaction_users.py   # 机器人获取表情表态成员列表示例
     ├── demo_guild_member_event.py   # 机器人频道成员变化事件示例
-    ├── demo_interaction.py          # 机器人互动事件示例（未启用）
     ├── demo_pins_message.py         # 机器人消息置顶示例
     ├── demo_recall.py               # 机器人消息撤回示例
     ├── demo_schedule.py             # 机器人日程相关示例
+    ├── demo_group_reply_text.py     # 机器人群内发消息相关示例
+    ├── demo_group_reply_file.py     # 机器人群内发富媒体消息相关示例
+    ├── demo_group_manage_event.py   # 机器人群管理事件
+    ├── demo_c2c_reply_text.py       # 机器人好友内发消息相关示例
+    ├── demo_c2c_reply_file.py       # 机器人好友内发富媒体消息相关示例
+    ├── demo_c2c_manage_event.py     # 机器人好友管理事件
+    ├── demo_audio_or_live_channel_member.py   # 音视频/直播子频道成员进出事件
+    ├── demo_open_forum_event.py     # 开放论坛事件对象
 
 # 参与开发
 
 ## 环境配置
 
 ```bash
-pip install -r requirements.txt   # 安装依赖的pip包
-
-pre-commit install                 # 安装格式化代码的钩子
+pip install -e .                   # 以可编辑模式安装，依赖取自 pyproject.toml
 ```
+
+打包与发布（PEP 621，`pyproject.toml` 是唯一权威源，已移除 `setup.py`）：
+
+```bash
+pip install build
+python -m build                    # 产物输出到 dist/
+```
+
+代码风格：`flake8` 生效配置为 `setup.cfg`，`pylint` 生效配置为 `.pylintrc`。
 
 ## 单元测试
 

@@ -1,15 +1,19 @@
 [build-system]
-# 打包依赖，和原 setup.py 兼容
-requires = ["setuptools>=68", "wheel"]
+# 打包依赖：PEP 621 单一权威源，已移除 setup.py
+# setuptools>=77 以支持 SPDX 字符串形式的 license / license-files（PEP 639）
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "qq-botpy-community"
-version = "2.0.3"
+version = "2.0.4"
 authors = [{ name = "dawarich", email = "1479821683@qq.com" }]
 description = "Community-maintained QQ Bot SDK, successor to tencent-connect/botpy (upstream dead since 2024-03)"
 readme = "README.md"
-license = { text = "MIT" }
+# 代码中使用了 PEP 604（X | Y）语法（见 botpy/types/message.py），最低要求 3.10
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "aiohttp>=3.8", # 原限制 <4，现在放开，4.x 已稳定
     "PyYAML>=6.0", # 原依赖，用于读取 yaml 配置文件
@@ -21,11 +25,16 @@ classifiers = [
     "Topic :: Software Development",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
+
+# APScheduler 仅被 botpy.ext.cog_apscheduler 使用（该模块导入即启动调度器），
+# 不作为主依赖强制安装；需要时执行 pip install qq-botpy-community[apscheduler]
+[project.optional-dependencies]
+apscheduler = ["APScheduler>=3.10"]
 
 [project.urls]
 Homepage = "https://github.com/dawarich/botpy-community"

@@ -19,7 +19,7 @@ from .types import (
     emoji,
     pins_message,
     reaction,
-    forum, menu as menu_type, panel as panel_type,
+    forum, menu as menu_type, panel as panel_type, group as group_type,
 )
 
 
@@ -1535,17 +1535,38 @@ class BotAPI:
         route = Route("POST", "/v2/users/{openid}/files", openid=openid)
         return await self._http.request(route, json=payload)
 
-    async def get_group_info(self, group_openid: str) -> dict:
+    async def get_group_info(self, group_openid: str) -> group_type.GroupInfoPayload:
         """
         获取群聊信息。
 
         注意:
-          - 该接口用于获取指定群聊的基本信息。
+          - 该接口用于获取指定群聊的基本信息，包括群名称、群简介、群标签、群成员数等。
+
+        Args:
+          group_openid (str): 群 openid。
 
         Returns:
-          一个包含群聊信息的字典数据。
+          group_type.GroupInfoPayload: 一个包含群聊信息的字典数据。
         """
         route = Route("GET", "/v2/groups/{group_openid}/info", group_openid=group_openid)
+        return await self._http.request(route)
+
+    async def get_bot_state(self, group_openid: str) -> group_type.BotStatePayload:
+        """
+        获取机器人在指定群内的状态。
+
+        注意:
+          - 该接口用于获取机器人在群内的成员信息与消息设置。
+          - 接口频率限制: 30 QPM。
+          - 非白名单机器人调用可能返回错误码 11253（无权限）。
+
+        Args:
+          group_openid (str): 群 openid。
+
+        Returns:
+          group_type.BotStatePayload: 一个包含机器人群内状态的字典数据。
+        """
+        route = Route("GET", "/v2/groups/{group_openid}/bot_state", group_openid=group_openid)
         return await self._http.request(route)
 
     async def get_menu(self) -> menu_type.MenuPayload:
@@ -1775,7 +1796,7 @@ class BotAPI:
 
         Args:
           panel_id (str): 面板 ID。
-          op (str): 操作类型，"add" 为添加关联，"delete" 为删除关联。
+          op (str): 操作类型，"add" 为添加关联，"del" 为删除关联。
           user_openids (Optional[List[str]]): C2C 场景，要添加/删除的用户 openid 列表。
           group_openids (Optional[List[str]]): 群场景，要添加/删除的群 openid 列表。
 

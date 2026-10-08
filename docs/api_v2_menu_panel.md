@@ -174,20 +174,25 @@ await self.api.delete_panel(panel_id="p_xxx")
 
 ### 7. 修改面板关联对象
 
+方法名是 `put_panel_target`，参数是 `op`（取值 `"add"` / `"del"`）与 `user_openids` / `group_openids`。
+
+> 注意：`op` 的删除操作取值是 **`"del"`**，不是 `"delete"`；传 `"delete"` 会被平台返回 `40030017 操作类型不合法`。
+> `channel` 和 `dm` 场景为全局配置，不支持此操作。
+
 ```python
 # 给 c2c 面板添加关联用户
-        await self.api.put_panel_associations(
-            panel_id="p_xxx",
-            operation="add",
-            openids=["user_openid_1", "user_openid_2"]
-        )
+await self.api.put_panel_target(
+    panel_id="p_xxx",
+    op="add",
+    user_openids=["user_openid_1", "user_openid_2"],
+)
 
-        # 删除群面板里的某个群关联
-        await self.api.put_panel_associations(
-            panel_id="p_yyy",
-            operation="delete",
-            openids=["group_openid_1"]
-        )
+# 删除群面板里的某个群关联
+await self.api.put_panel_target(
+    panel_id="p_yyy",
+    op="del",
+    group_openids=["group_openid_1"],
+)
 ```
 
 ---
