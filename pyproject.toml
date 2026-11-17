@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qq-botpy-community"
-version = "2.0.4"
+version = "2.0.6"
 authors = [{ name = "dawarich", email = "1479821683@qq.com" }]
 description = "Community-maintained QQ Bot SDK, successor to tencent-connect/botpy (upstream dead since 2024-03)"
 readme = "README.md"
@@ -23,18 +23,21 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Topic :: Software Development",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
+# 注意：已使用 PEP 639 的 SPDX license 字符串（license = "MIT"），
+# 不可再保留旧的 "License :: OSI Approved :: MIT License" classifier，否则 setuptools>=77 报错。
 
 # APScheduler 仅被 botpy.ext.cog_apscheduler 使用（该模块导入即启动调度器），
 # 不作为主依赖强制安装；需要时执行 pip install qq-botpy-community[apscheduler]
 [project.optional-dependencies]
 apscheduler = ["APScheduler>=3.10"]
+# 开发/测试环境一键安装：pip install qq-botpy-community[dev]
+dev = ["pytest", "pytest-asyncio", "flake8", "pylint"]
 
 [project.urls]
 Homepage = "https://github.com/dawarich/botpy-community"

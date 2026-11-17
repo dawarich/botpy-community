@@ -36,7 +36,7 @@ MESSAGE_ID = test_params_["message_id"]
 class APITestCase(unittest.TestCase):
     def setUp(self) -> None:
         print("setUp")
-        self.loop = asyncio.get_event_loop()
+        self.loop = asyncio.get_event_loop_policy().get_event_loop()
         self.http = BotHttp(timeout=5, app_id=test_config["token"]["appid"], secret=test_config["token"]["secret"])
         self.api = botpy.BotAPI(self.http)
 

@@ -146,6 +146,9 @@ temp/
 # idea config
 .idea
 
+# codebuddy 本地过程稿（非项目源码）
+.codebuddy/
+
 # vscode config
 .vscode
 /build.ps1

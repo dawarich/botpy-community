@@ -239,6 +239,7 @@ class GroupMessage(BaseMessage):
     __slots__ = (
         "author",
         "group_openid",
+        "union_group_openid",
         "message_type",
         "message_scene",
         "mentions",
@@ -248,6 +249,7 @@ class GroupMessage(BaseMessage):
         super().__init__(api, event_id, data)
         self.author = self._User(data.get("author", {}))
         self.group_openid = data.get("group_openid", None)
+        self.union_group_openid = data.get("union_group_openid", None)  # 跨应用关联群 openid
         self.message_type = data.get("message_type", 0)
         self.message_scene = self._MessageScene(data.get("message_scene", {}))
         self.mentions = [self._User(m) for m in data.get("mentions", [])]
@@ -263,7 +265,10 @@ class GroupMessage(BaseMessage):
             self.bot = data.get("bot", False)
             self.member_openid = data.get("member_openid", None)
             self.member_role = data.get("member_role", None)  # owner/admin/member
+            self.member_nickname = data.get("member_nickname", None)  # 群内昵称（官方 2026-11-16 新增）
+            self.avatar = data.get("avatar", None)  # 用户头像 URL（官方 2026-11-16 新增）
             self.union_openid = data.get("union_openid", None)
+            self.user_openid = data.get("user_openid", None)
 
         def __repr__(self):
             return str(self.__dict__)
@@ -304,6 +309,11 @@ class C2CMessage(BaseMessage):
     class _User:
         def __init__(self, data):
             self.user_openid = data.get("user_openid", None)
+            self.id = data.get("id", None)
+            self.username = data.get("username", None)  # 用户昵称（官方 2026-11-16 新增）
+            self.avatar = data.get("avatar", None)  # 用户头像 URL（官方 2026-11-16 新增）
+            self.bot = data.get("bot", None)
+            self.union_openid = data.get("union_openid", None)
 
         def __repr__(self):
             return str(self.__dict__)

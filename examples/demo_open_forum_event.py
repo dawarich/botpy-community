@@ -19,17 +19,19 @@ class MyClient(botpy.Client):
     async def on_open_forum_thread_delete(self, open_forum_thread: OpenThread):
         _log.info("%s 删除了主题" % open_forum_thread.author_id)
 
-    async def on_open_forum_post_create(self, open_forum_thread: OpenThread):
-        _log.info("%s 创建了帖子" % open_forum_thread.author_id)
+    # 注：post / reply 系列事件由 BotAPI 透传原始 dict（见 botpy/connection.py），
+    # 不是 OpenThread 对象，因此这里用 dict 接收
+    async def on_open_forum_post_create(self, payload: dict):
+        _log.info("%s 创建了帖子" % payload.get("author_id"))
 
-    async def on_open_forum_post_delete(self, open_forum_thread: OpenThread):
-        _log.info("%s 删除了帖子" % open_forum_thread.author_id)
+    async def on_open_forum_post_delete(self, payload: dict):
+        _log.info("删除了帖子")
 
-    async def on_open_forum_reply_create(self, open_forum_thread: OpenThread):
-        _log.info("%s 发表了评论" % open_forum_thread.author_id)
+    async def on_open_forum_reply_create(self, payload: dict):
+        _log.info("发表了评论")
 
-    async def on_open_forum_reply_delete(self, open_forum_thread: OpenThread):
-        _log.info("%s 删除了评论" % open_forum_thread.author_id)
+    async def on_open_forum_reply_delete(self, payload: dict):
+        _log.info("删除了评论")
 
 
 if __name__ == "__main__":

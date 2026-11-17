@@ -52,6 +52,19 @@ import botpy
 
 完整记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
+### v2.0.6
+1. 对齐官方 2026-10-21 ~ 11-16 新增能力：`get_user_info` 获取用户基本信息，素材管理四接口（`prepare_media_image` / `complete_media_image` / `get_media_images` / `delete_media_image`）+ 高层辅助 `upload_media_image`（上传图片得 `qqbot-media://` 引用）
+2. 图文卡片消息：`post_group_message` / `post_c2c_message` 新增 `card` 参数（`msg_type=8`，`GroupMessageType.card`）
+3. 群聊 @全体：常量 `message.AT_ALL`（拼进文本/Markdown 内容，需群管理员、每群每天限 1 次）
+4. 事件字段：单聊/群消息作者新增昵称与头像、群消息作者新增 `member_nickname`；`union_group_openid` 补进群消息、群管理、群成员事件与 `get_group_info`
+5. 新增示例 `demo_api_v2_2026`
+
+### v2.0.5
+1. 对齐官方 API v2 补齐接口：C2C 流式消息与撤回、富媒体分片上传（`upload_group_media` / `upload_c2c_media`）、生成分享链接、群成员管理、入群申请与自动审批策略、群黑名单、群禁言/限聊
+2. 新增事件 `SUBSCRIBE_MESSAGE_STATUS`（订阅消息授权状态变更，归属 `public_messages` 意图）
+3. 修复 `post_message` / `post_dms` / `post_group_message` / `post_c2c_message` 等 7 个方法的 `payload = locals()` 反模式，避免把路径参数与大量 `null` 泄漏进请求体
+4. 新增示例：`demo_menu` / `demo_panel` / `demo_group_member` / `demo_group_join` / `demo_group_mute` / `demo_c2c_recall_stream` / `demo_media_upload`
+
 ### v2.0.4
 1. 新增 `get_bot_state`：获取机器人在指定群内的状态
 2. `get_group_info` 返回类型收窄为 `GroupInfoPayload`，新增 `types/group.py`
@@ -176,16 +189,43 @@ pip install -e .                   # 以可编辑模式安装，依赖取自 pyp
 
 打包与发布（PEP 621，`pyproject.toml` 是唯一权威源，已移除 `setup.py`）：
 
+### 构建
+
 ```bash
 pip install build
-python -m build                    # 产物输出到 dist/
+python -m build            # 同时产出 wheel 与 sdist，输出到 dist/
+python -m build --wheel    # 只产出 wheel
 ```
+
+### 发布到 PyPI
+
+```bash
+pip install twine
+python -m build
+python -m twine upload dist/*
+```
+
+注意：PyPI 上的版本号不可覆盖，同一个 `version` 只能发布一次；若要先验证打包产物，可传到 TestPyPI：
+
+```bash
+python -m twine upload --repository testpypi dist/*
+```
+
+### 分发给 angélie-bot（私有路径，不走 PyPI）
+
+```bash
+python -m build --wheel
+# 将 dist/qq_botpy_community-<version>-py3-none-any.whl 拷贝到
+# angélie-bot/.plib/，并同步修改 angélie-bot/Dockerfile 中的 wheel 文件名
+```
+
+> 版本号写在 `pyproject.toml` 的 `version` 字段（当前 2.0.4）。每次发布前先确认该字段，避免与已部署版本失配。
 
 代码风格：`flake8` 生效配置为 `setup.cfg`，`pylint` 生效配置为 `.pylintrc`。
 
 ## 单元测试
 
-代码库提供API接口测试和 websocket 的单测用例，位于 `tests` 目录中。如果需要自己运行，可以在 `tests` 目录重命名 `.test.yaml` 文件后添加自己的测试参数启动测试：
+代码库提供 API 接口测试用例，位于 `tests` 目录中。如果需要自己运行，把 `tests/.test(demo).yaml` 复制为 `tests/.test.yaml` 并填入你自己的测试参数后即可启动测试（`tests/.test.yaml` 已被 `.gitignore` 忽略，不会提交）：
 
 ### 单测执行方法
 

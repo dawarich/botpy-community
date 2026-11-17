@@ -32,6 +32,15 @@ examples/
 ├── demo_c2c_manage_event.py     # 机器人好友管理事件
 ├── demo_audio_or_live_channel_member.py   # 音视频/直播子频道成员进出事件
 ├── demo_open_forum_event.py   # 开放论坛事件对象
+├── demo_group_member_event.py # 群成员加入/退出事件
+├── demo_menu.py               # 自定义菜单 GET/PUT 示例
+├── demo_panel.py              # 指令面板增删改查示例
+├── demo_group_member.py       # 群成员列表/详情/批量移除示例
+├── demo_group_join.py         # 入群申请审批与自动审批策略示例
+├── demo_group_mute.py         # 群禁言/限聊与群黑名单示例
+├── demo_c2c_recall_stream.py  # C2C 撤回与流式消息示例
+├── demo_media_upload.py       # 群富媒体大文件分片上传示例
+├── demo_api_v2_2026.py        # 用户基本信息/图文卡片/@全体/图片素材上传示例
 ```
 
 ## 环境安装

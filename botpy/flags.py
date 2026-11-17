@@ -115,6 +115,7 @@ class Intents(BaseFlags):
     message_audit	消息审核事件
     forums	论坛事件 (仅 私域 机器人能够设置此 intents)
     audio_action	音频事件
+    group_member_event	群成员事件
     """
 
     __slots__ = ()
@@ -144,6 +145,7 @@ class Intents(BaseFlags):
         self.public_guild_messages = True
         self.audio_or_live_channel_member = True
         self.open_forum_event = True
+        self.group_member_event = True
         return self
 
     @classmethod
@@ -334,9 +336,23 @@ class Intents(BaseFlags):
         - :func:`on_friend_del`                         // 用户删除机器人
         - :func:`on_c2c_msg_reject`                     // 用户拒绝机器人主动消息
         - :func:`on_c2c_msg_receive`                    // 用户接受机器人主动消息
+        - :func:`on_subscribe_message_status`           // 订阅消息授权状态变更
 
         """
         return 1 << 25
+
+    @Flag
+    def group_member_event(self):
+        """:class:`bool`: 是否打开群成员事件的监听（成员加入/退出/加群申请）.
+
+        通过增加`client`的`on_xx`事件可以获取事件下发的数据:
+
+        - :func:`on_group_member_add`               // 当群成员加入群聊时
+        - :func:`on_group_member_remove`            // 当群成员退出群聊时
+        - :func:`on_group_join_request`             // 当用户申请加入群聊时
+
+        """
+        return 1 << 24
 
 
 @fill_with_flags()

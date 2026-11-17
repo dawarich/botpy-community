@@ -5,7 +5,8 @@ from typing import List, Callable, Dict, Any, Optional
 from .channel import Channel
 from .guild import Guild
 from .interaction import Interaction
-from .manage import C2CManageEvent, GroupManageEvent
+from .manage import C2CManageEvent, GroupManageEvent, SubscribeMessageStatusEvent
+from .group_member import GroupJoinRequestEvent, GroupMemberEvent
 from .message import C2CMessage, GroupMessage, Message, DirectMessage, MessageAudit
 from .user import Member
 from .reaction import Reaction
@@ -230,6 +231,19 @@ class ConnectionState:
         _event = GroupManageEvent(self.api, payload.get("id", None), payload.get("d", {}))
         self._dispatch("group_msg_receive", _event)
 
+    # botpy.flags.Intents.group_member_event
+    def parse_group_member_add(self, payload):
+        _event = GroupMemberEvent(self.api, payload.get("id", None), payload.get("d", {}))
+        self._dispatch("group_member_add", _event)
+
+    def parse_group_member_remove(self, payload):
+        _event = GroupMemberEvent(self.api, payload.get("id", None), payload.get("d", {}))
+        self._dispatch("group_member_remove", _event)
+
+    def parse_group_join_request(self, payload):
+        _event = GroupJoinRequestEvent(self.api, payload.get("id", None), payload.get("d", {}))
+        self._dispatch("group_join_request", _event)
+
     def parse_friend_add(self, payload):
         _event = C2CManageEvent(self.api, payload.get("id", None), payload.get("d", {}))
         self._dispatch("friend_add", _event)
@@ -245,6 +259,10 @@ class ConnectionState:
     def parse_c2c_msg_receive(self, payload):
         _event = C2CManageEvent(self.api, payload.get("id", None), payload.get("d", {}))
         self._dispatch("c2c_msg_receive", _event)
+
+    def parse_subscribe_message_status(self, payload):
+        _event = SubscribeMessageStatusEvent(self.api, payload.get("id", None), payload.get("d", {}))
+        self._dispatch("subscribe_message_status", _event)
 
     # botpy.flags.Intents.forums
     def parse_forum_thread_create(self, payload):

@@ -61,7 +61,7 @@ class MyClient(botpy.Client):
         # 创建一个 c2c 全局面板
         resp = await self.api.post_panel(
             scope="c2c",
-            panel_data={
+            panel={
                 "items": [
                     {
                         "type": "command",
@@ -93,7 +93,7 @@ class MyClient(botpy.Client):
             scope="group",
             target_type="specific",
             group_openids=["group_openid_001", "group_openid_002"],
-            panel_data={
+            panel={
                 "items": [
                     {
                         "type": "command",
@@ -217,7 +217,7 @@ class MyClient(botpy.Client):
         if not result["records"]:
             await self.api.post_panel(
                 scope="c2c",
-                panel_data={
+                panel={
                     "items": [
                         {"type": "command", "name": "开始", "desc": "开始使用", "only_admin": False}
                     ],
@@ -251,8 +251,6 @@ class MyClient(botpy.Client):
 ---------
 
 ```python
-from botpy.exceptions import BotAPIError  # 假设 SDK 有这个异常类
-
 class MyClient(botpy.Client):
     async def on_at_message_create(self, message):
         try:
