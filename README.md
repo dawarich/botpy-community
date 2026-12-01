@@ -211,14 +211,6 @@ python -m twine upload dist/*
 python -m twine upload --repository testpypi dist/*
 ```
 
-### 分发给 angélie-bot（私有路径，不走 PyPI）
-
-```bash
-python -m build --wheel
-# 将 dist/qq_botpy_community-<version>-py3-none-any.whl 拷贝到
-# angélie-bot/.plib/，并同步修改 angélie-bot/Dockerfile 中的 wheel 文件名
-```
-
 > 版本号写在 `pyproject.toml` 的 `version` 字段（当前 2.0.4）。每次发布前先确认该字段，避免与已部署版本失配。
 
 代码风格：`flake8` 生效配置为 `setup.cfg`，`pylint` 生效配置为 `.pylintrc`。
@@ -244,6 +236,6 @@ pytest
 
 # 加入社区
 
-欢迎扫码加入**QQ 频道开发者社区**。
+欢迎扫码加入交流群。
 
-![开发者社区](https://guild-1251316161.cos.ap-guangzhou.myqcloud.com/miniapp/icons/qq_guild_developer_doc.png)
+![QQ 群二维码](./docs/assets/qq_group_qrcode.png)
